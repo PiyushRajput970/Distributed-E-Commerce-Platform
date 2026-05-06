@@ -1,0 +1,30 @@
+package com.Ecommerce.E_comm.controller;
+
+import com.Ecommerce.E_comm.DTO.OrderResponse;
+import com.Ecommerce.E_comm.service.OrderService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.lang.annotation.Repeatable;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/orders")
+public class OrderController {
+
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    @PostMapping
+    public ResponseEntity<OrderResponse> createOrder(@RequestHeader("X-USER-ID") String userId){
+
+        return orderService.createOrder(userId)
+                .map(response->new ResponseEntity<>(response,HttpStatus.OK))
+                .orElseGet(()-> ResponseEntity.badRequest().build());
+    }
+}

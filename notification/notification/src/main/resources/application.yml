@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: notification-service
+#  rabbitmq:
+#    host: localhost
+#    port: 5672
+#    username: guest
+#    password: guest
+
+  cloud:
+    function:
+      definition: getMessage
+    stream:
+      function:
+        definition: getMessage
+      bindings:
+        getMessage-in-0:
+          destination: order.exchange
+          content-type: application/json
+      kafka:
+        binder:
+          broker: localhost:9092
+
+server:
+  port: 8085
+
+#rabbitmq:
+#  exchange:
+#    name: order.exchange
+#  queue:
+#    name: order.queue
+#  routing:
+#    key: order.tracking
